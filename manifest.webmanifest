@@ -1,0 +1,13 @@
+
+{
+  "name": "Mein 2027",
+  "short_name": "Mein 2027",
+  "description": "Meine persönliche Fitness-, Gesundheits- und Lifestyle-App.",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#faf9f6",
+  "theme_color": "#a83232"
+}
