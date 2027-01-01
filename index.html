@@ -1,0 +1,361 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#a83232">
+<title>Mein 2027</title>
+<style>
+:root {
+  --red:#a83232;
+  --red-light:#f5e8e5;
+  --paper:#faf9f6;
+  --ink:#292724;
+  --muted:#827e77;
+  --line:#e9e5df;
+  --white:#fff;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:Arial, sans-serif;
+}
+header {
+  background:var(--red);
+  color:white;
+  padding:25px 22px 30px;
+}
+.header-inner, main {
+  max-width:900px;
+  margin:auto;
+}
+.eyebrow {
+  font-size:11px;
+  letter-spacing:3px;
+  opacity:.8;
+}
+h1 {
+  font-family:Georgia,serif;
+  font-size:34px;
+  font-weight:normal;
+  margin:10px 0 5px;
+}
+header p { margin:0; opacity:.85; font-size:13px; }
+main { padding:22px 16px 50px; }
+.date { color:var(--muted); font-size:13px; margin-bottom:18px; }
+h2 {
+  font-family:Georgia,serif;
+  font-weight:normal;
+  font-size:24px;
+  margin:24px 0 14px;
+}
+h3 { font-size:15px; margin:0 0 12px; }
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.card {
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:5px;
+  padding:17px;
+}
+.tile {
+  min-height:112px;
+  cursor:pointer;
+  transition:background .15s;
+}
+.tile:hover { background:var(--red-light); }
+.tile .symbol { color:var(--red); font-size:23px; margin-bottom:12px; }
+.tile strong { display:block; font-size:15px; }
+.tile small { color:var(--muted); display:block; margin-top:5px; }
+.progress {
+  height:7px;
+  background:#eeeae5;
+  border-radius:10px;
+  overflow:hidden;
+  margin:13px 0 6px;
+}
+.progress span {
+  display:block;
+  height:100%;
+  width:0%;
+  background:var(--red);
+  transition:width .2s;
+}
+.checkline {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 0;
+  border-bottom:1px solid var(--line);
+  font-size:14px;
+}
+input[type=checkbox] { accent-color:var(--red); width:17px; height:17px; }
+input, textarea, select {
+  width:100%;
+  padding:11px;
+  border:1px solid var(--line);
+  background:#fff;
+  border-radius:4px;
+  font:inherit;
+  margin:5px 0 12px;
+}
+textarea { min-height:90px; resize:vertical; }
+label { font-size:12px; color:var(--muted); }
+button {
+  background:var(--red);
+  color:white;
+  border:0;
+  border-radius:4px;
+  padding:11px 16px;
+  cursor:pointer;
+  font-size:13px;
+}
+button.secondary { background:var(--red-light); color:var(--red); }
+button.back { margin-bottom:15px; }
+.section { display:none; }
+.section.active { display:block; }
+.home.active { display:block; }
+.entry {
+  border-bottom:1px solid var(--line);
+  padding:12px 0;
+  font-size:13px;
+  white-space:pre-wrap;
+}
+.entry strong { display:block; margin-bottom:4px; }
+.muted { color:var(--muted); font-size:12px; }
+.quote {
+  font-family:Georgia,serif;
+  font-size:18px;
+  line-height:1.5;
+  color:var(--red);
+  padding:8px 0;
+}
+footer { text-align:center; color:var(--muted); font-size:11px; padding:25px; }
+@media(min-width:650px) {
+  .grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  main { padding-top:30px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="eyebrow">DEIN NEUES KAPITEL</div>
+    <h1>Mein 2027.</h1>
+    <p>Schritt für Schritt. Tag für Tag. Zu dir selbst finden.</p>
+  </div>
+</header>
+
+<main>
+  <div class="date" id="today"></div>
+
+  <div id="home" class="section home active">
+    <div class="card">
+      <div class="muted">DEIN TAG · DEIN TEMPO</div>
+      <h2 style="margin-top:8px">Heute zählt.</h2>
+      <div class="quote">„Du musst nicht alles auf einmal verändern. Fang einfach an.“</div>
+      <div class="progress"><span id="progressBar"></span></div>
+      <div class="muted" id="progressText">0 von 5 Tageszielen erledigt</div>
+    </div>
+
+    <h2>Dein Alltag</h2>
+    <div class="card" id="daily">
+      <div class="checkline"><input type="checkbox" data-habit="Bewegung"> Bewegung und Schritte</div>
+      <div class="checkline"><input type="checkbox" data-habit="Ernährung"> Bewusst und ausgewogen essen</div>
+      <div class="checkline"><input type="checkbox" data-habit="Trinken"> Ausreichend trinken</div>
+      <div class="checkline"><input type="checkbox" data-habit="Wohlbefinden"> Zeit für mich nehmen</div>
+      <div class="checkline"><input type="checkbox" data-habit="Kreativität"> Musik, Lesen oder Kreativität</div>
+    </div>
+
+    <h2>Deine Bereiche</h2>
+    <div class="grid">
+      <div class="card tile" onclick="showSection('fitness')"><div class="symbol">↗</div><strong>Fitness</strong><small>Bewegung & Kraft</small></div>
+      <div class="card tile" onclick="showSection('nutrition')"><div class="symbol">◒</div><strong>Ernährung</strong><small>Essen & Trinken</small></div>
+      <div class="card tile" onclick="showSection('wellbeing')"><div class="symbol">○</div><strong>Wohlbefinden</strong><small>Ruhe & Selbstfürsorge</small></div>
+      <div class="card tile" onclick="showSection('health')"><div class="symbol">＋</div><strong>Gesundheit</strong><small>Gewicht & Körperpflege</small></div>
+      <div class="card tile" onclick="showSection('cooking')"><div class="symbol">⌂</div><strong>Kochen lernen</strong><small>Rezepte & Fähigkeiten</small></div>
+      <div class="card tile" onclick="showSection('personal')"><div class="symbol">✳</div><strong>Persönliches</strong><small>Musik & Entwicklung</small></div>
+    </div>
+  </div>
+
+  <div id="fitness" class="section">
+    <button class="back secondary" onclick="showSection('home')">← Zurück</button>
+    <h2>Fitness</h2>
+    <p class="muted">Regelmäßig bewegen. Langsam stärker werden.</p>
+    <div class="card">
+      <h3>Mein Training</h3>
+      <label>Was hast du heute gemacht?</label>
+      <textarea id="workout" placeholder="z. B. 20 Minuten WalkingPad, Kniebeugen, Rudern ..."></textarea>
+      <label>Dauer in Minuten</label>
+      <input id="workoutTime" type="number" min="0" placeholder="20">
+      <button onclick="saveEntry('workout')">Training speichern</button>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h3>Meine Bewegungsziele</h3>
+      <p class="muted">WalkingPad · Krafttraining · Yoga · Springseil · Spaziergänge</p>
+    </div>
+    <div id="workoutEntries"></div>
+  </div>
+
+  <div id="nutrition" class="section">
+    <button class="back secondary" onclick="showSection('home')">← Zurück</button>
+    <h2>Ernährung</h2>
+    <p class="muted">Ausgewogen, vegan und alltagstauglich.</p>
+    <div class="card">
+      <h3>Mein Ernährungstagebuch</h3>
+      <label>Mahlzeit</label>
+      <select id="mealType">
+        <option>Frühstück</option><option>Mittagessen</option><option>Abendessen</option><option>Snack</option>
+      </select>
+      <label>Was habe ich gegessen?</label>
+      <textarea id="meal" placeholder="Lebensmittel, Menge, Getränke ..."></textarea>
+      <button onclick="saveEntry('meal')">Mahlzeit speichern</button>
+    </div>
+    <div id="mealEntries"></div>
+  </div>
+
+  <div id="wellbeing" class="section">
+    <button class="back secondary" onclick="showSection('home')">← Zurück</button>
+    <h2>Wohlbefinden</h2>
+    <p class="muted">Auch Pausen und kleine schöne Momente gehören dazu.</p>
+    <div class="card">
+      <h3>Wie geht es mir heute?</h3>
+      <select id="mood">
+        <option>Sehr gut</option><option>Gut</option><option>Ganz okay</option><option>Unruhig</option><option>Schwierig</option>
+      </select>
+      <label>Was war heute schön? Was brauche ich gerade?</label>
+      <textarea id="reflection" placeholder="Ein paar Gedanken für mich ..."></textarea>
+      <button onclick="saveEntry('reflection')">Gedanken speichern</button>
+    </div>
+    <div id="reflectionEntries"></div>
+  </div>
+
+  <div id="health" class="section">
+    <button class="back secondary" onclick="showSection('home')">← Zurück</button>
+    <h2>Gesundheit</h2>
+    <p class="muted">Deinen Körper aufmerksam begleiten.</p>
+    <div class="card">
+      <h3>Gewichtstagebuch</h3>
+      <label>Gewicht in kg</label>
+      <input id="weight" type="number" step="0.1" placeholder="z. B. 85.0">
+      <button onclick="saveEntry('weight')">Gewicht speichern</button>
+    </div>
+    <div id="weightEntries"></div>
+    <div class="card" style="margin-top:12px">
+      <h3>Körperpflege</h3>
+      <p class="muted">Zahnpflege · Hautpflege · Erholung · Schlaf</p>
+    </div>
+  </div>
+
+  <div id="cooking" class="section">
+    <button class="back secondary" onclick="showSection('home')">← Zurück</button>
+    <h2>Kochen lernen</h2>
+    <p class="muted">Jede Woche eine neue Fähigkeit entdecken.</p>
+    <div class="card">
+      <h3>Meine Koch-Notizen</h3>
+      <label>Rezept, Technik oder Idee</label>
+      <textarea id="recipe" placeholder="z. B. Linsen richtig würzen, Gemüse anbraten ..."></textarea>
+      <button onclick="saveEntry('recipe')">Notiz speichern</button>
+    </div>
+    <div id="recipeEntries"></div>
+  </div>
+
+  <div id="personal" class="section">
+    <button class="back secondary" onclick="showSection('home')">← Zurück</button>
+    <h2>Persönliches</h2>
+    <p class="muted">Was dich ausmacht und was du wachsen lassen möchtest.</p>
+    <div class="card">
+      <h3>Meine Ideen und Ziele</h3>
+      <textarea id="personalNote" placeholder="Musik, Gitarre, Band, Lesen, Kreativität, Wünsche ..."></textarea>
+      <button onclick="saveEntry('personal')">Notiz speichern</button>
+    </div>
+    <div id="personalEntries"></div>
+  </div>
+</main>
+
+<footer>MEIN 2027 · In deinem Tempo.</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const today = new Date().toLocaleDateString('de-DE', {
+  weekday:'long', day:'numeric', month:'long', year:'numeric'
+});
+$('today').textContent = today;
+
+function dayKey() {
+  const d = new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function getData(key, fallback=[]) {
+  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
+  catch(e) { return fallback; }
+}
+function showSection(name) {
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  $(name).classList.add('active');
+  window.scrollTo(0,0);
+}
+function updateHabits() {
+  const checks = [...document.querySelectorAll('[data-habit]')];
+  const saved = getData('habits-'+dayKey(),[]);
+  checks.forEach(c=>c.checked=saved.includes(c.dataset.habit));
+  const count=checks.filter(c=>c.checked).length;
+  $('progressBar').style.width=(count/checks.length*100)+'%';
+  $('progressText').textContent=count+' von '+checks.length+' Tageszielen erledigt';
+}
+document.querySelectorAll('[data-habit]').forEach(c=>{
+  c.addEventListener('change',()=>{
+    const selected=[...document.querySelectorAll('[data-habit]:checked')].map(x=>x.dataset.habit);
+    localStorage.setItem('habits-'+dayKey(),JSON.stringify(selected));
+    updateHabits();
+  });
+});
+function saveEntry(type) {
+  const fields={
+    workout:[$('workout'),$('workoutTime')],
+    meal:[$('meal'),$('mealType')],
+    reflection:[$('reflection'),$('mood')],
+    weight:[$('weight')],
+    recipe:[$('recipe')],
+    personal:[$('personalNote')]
+  };
+  const values=fields[type].map(el=>el.value.trim());
+  if(!values[0]) { alert('Bitte trage zuerst etwas ein.'); return; }
+  const entries=getData('entries-'+type,[]);
+  entries.unshift({date:new Date().toLocaleDateString('de-DE'),values});
+  localStorage.setItem('entries-'+type,JSON.stringify(entries));
+  fields[type].forEach(el=>el.value='');
+  renderEntries(type);
+}
+function renderEntries(type) {
+  const targets={
+    workout:'workoutEntries',meal:'mealEntries',
+    reflection:'reflectionEntries',weight:'weightEntries',
+    recipe:'recipeEntries',personal:'personalEntries'
+  };
+  const entries=getData('entries-'+type,[]);
+  const target=$(targets[type]);
+  target.innerHTML='';
+  entries.slice(0,30).forEach(entry=>{
+    const div=document.createElement('div');
+    div.className='entry';
+    const strong=document.createElement('strong');
+    strong.textContent=entry.date;
+    const body=document.createElement('span');
+    body.textContent=entry.values.filter(Boolean).join(' · ');
+    div.append(strong,body);
+    target.appendChild(div);
+  });
+}
+['workout','meal','reflection','weight','recipe','personal'].forEach(renderEntries);
+updateHabits();
+</script>
+</body>
+</html>
