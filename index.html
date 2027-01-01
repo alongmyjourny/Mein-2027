@@ -2,6 +2,8 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+  <link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#a83232">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#a83232">
@@ -356,6 +358,15 @@ function renderEntries(type) {
 }
 ['workout','meal','reflection','weight','recipe','personal'].forEach(renderEntries);
 updateHabits();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("Mein 2027 ist bereit!"))
+      .catch(error => console.error("Service Worker:", error));
+  });
+}
 </script>
 </body>
 </html>
