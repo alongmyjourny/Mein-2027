@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "mein-2027-v2";
+const CACHE_NAME = "mein-2027-v3";
 
 const FILES_TO_CACHE = [
   "./",
