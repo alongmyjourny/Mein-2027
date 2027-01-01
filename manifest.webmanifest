@@ -1,4 +1,3 @@
-
 {
   "name": "Mein 2027",
   "short_name": "Mein 2027",
@@ -9,5 +8,19 @@
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#faf9f6",
-  "theme_color": "#a83232"
+  "theme_color": "#a83232",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
 }
