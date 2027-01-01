@@ -158,34 +158,85 @@ footer { text-align:center; color:var(--muted); font-size:11px; padding:25px; }
 <main>
   <div class="date" id="today"></div>
 
-  <div id="home" class="section home active">
-    <div class="card">
-      <div class="muted">DEIN TAG · DEIN TEMPO</div>
-      <h2 style="margin-top:8px">Heute zählt.</h2>
-      <div class="quote">„Du musst nicht alles auf einmal verändern. Fang einfach an.“</div>
-      <div class="progress"><span id="progressBar"></span></div>
-      <div class="muted" id="progressText">0 von 5 Tageszielen erledigt</div>
-    </div>
+ <div id="home" class="section home active">
 
-    <h2>Dein Alltag</h2>
-    <div class="card" id="daily">
-      <div class="checkline"><input type="checkbox" data-habit="Bewegung"> Bewegung und Schritte</div>
-      <div class="checkline"><input type="checkbox" data-habit="Ernährung"> Bewusst und ausgewogen essen</div>
-      <div class="checkline"><input type="checkbox" data-habit="Trinken"> Ausreichend trinken</div>
-      <div class="checkline"><input type="checkbox" data-habit="Wohlbefinden"> Zeit für mich nehmen</div>
-      <div class="checkline"><input type="checkbox" data-habit="Kreativität"> Musik, Lesen oder Kreativität</div>
-    </div>
+  <div class="card">
+    <div class="muted">DEIN 2027 · DEIN TEMPO</div>
+    <h2 style="margin-top:8px">Heute zählt.</h2>
+    <div class="quote">„Jeder kleine Schritt bringt dich näher zu dir selbst.“</div>
 
-    <h2>Deine Bereiche</h2>
-    <div class="grid">
-      <div class="card tile" onclick="showSection('fitness')"><div class="symbol">↗</div><strong>Fitness</strong><small>Bewegung & Kraft</small></div>
-      <div class="card tile" onclick="showSection('nutrition')"><div class="symbol">◒</div><strong>Ernährung</strong><small>Essen & Trinken</small></div>
-      <div class="card tile" onclick="showSection('wellbeing')"><div class="symbol">○</div><strong>Wohlbefinden</strong><small>Ruhe & Selbstfürsorge</small></div>
-      <div class="card tile" onclick="showSection('health')"><div class="symbol">＋</div><strong>Gesundheit</strong><small>Gewicht & Körperpflege</small></div>
-      <div class="card tile" onclick="showSection('cooking')"><div class="symbol">⌂</div><strong>Kochen lernen</strong><small>Rezepte & Fähigkeiten</small></div>
-      <div class="card tile" onclick="showSection('personal')"><div class="symbol">✳</div><strong>Persönliches</strong><small>Musik & Entwicklung</small></div>
+    <div class="progress">
+      <span id="progressBar"></span>
+    </div>
+    <div class="muted" id="progressText">0 von 5 Tageszielen erledigt</div>
+  </div>
+
+  <h2>Dein Tag</h2>
+
+  <div class="card" id="daily">
+    <div class="checkline">
+      <input type="checkbox" data-habit="Bewegung">
+      Bewegung und Schritte
+    </div>
+    <div class="checkline">
+      <input type="checkbox" data-habit="Ernährung">
+      Bewusst und ausgewogen essen
+    </div>
+    <div class="checkline">
+      <input type="checkbox" data-habit="Trinken">
+      Ausreichend trinken
+    </div>
+    <div class="checkline">
+      <input type="checkbox" data-habit="Wohlbefinden">
+      Zeit für mich nehmen
+    </div>
+    <div class="checkline">
+      <input type="checkbox" data-habit="Kreativität">
+      Musik, Lesen oder Kreativität
     </div>
   </div>
+
+  <h2>Deine Lebensbereiche</h2>
+
+  <div class="grid">
+    <div class="card tile" onclick="showSection('fitness')">
+      <div class="symbol">↗</div>
+      <strong>Fitness</strong>
+      <small>Bewegung & Kraft</small>
+    </div>
+
+    <div class="card tile" onclick="showSection('nutrition')">
+      <div class="symbol">◒</div>
+      <strong>Ernährung</strong>
+      <small>Essen & Trinken</small>
+    </div>
+
+    <div class="card tile" onclick="showSection('wellbeing')">
+      <div class="symbol">○</div>
+      <strong>Wohlbefinden</strong>
+      <small>Ruhe & Selbstfürsorge</small>
+    </div>
+
+    <div class="card tile" onclick="showSection('health')">
+      <div class="symbol">＋</div>
+      <strong>Gesundheit</strong>
+      <small>Gewicht & Körperpflege</small>
+    </div>
+
+    <div class="card tile" onclick="showSection('cooking')">
+      <div class="symbol">⌂</div>
+      <strong>Kochen lernen</strong>
+      <small>Rezepte & Fähigkeiten</small>
+    </div>
+
+    <div class="card tile" onclick="showSection('personal')">
+      <div class="symbol">✳</div>
+      <strong>Persönliches</strong>
+      <small>Musik & Entwicklung</small>
+    </div>
+  </div>
+
+</div>
 
   <div id="fitness" class="section">
     <button class="back secondary" onclick="showSection('home')">← Zurück</button>
