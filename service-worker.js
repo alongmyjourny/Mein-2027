@@ -1,10 +1,12 @@
 
-const CACHE_NAME = "mein-2027-v1";
+const CACHE_NAME = "mein-2027-v2";
 
 const FILES_TO_CACHE = [
   "./",
   "./index.html",
-  "./manifest.webmanifest"
+  "./manifest.webmanifest",
+  "./icon-192.png",
+  "./icon-512.png"
 ];
 
 self.addEventListener("install", event => {
